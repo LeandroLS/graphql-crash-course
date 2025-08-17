@@ -4,7 +4,12 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node --env-file=.env index.js",
+    "dev": "node --watch --env-file=.env index.js",
+    "db:setup": "node --env-file=.env scripts/setup-db.js",
+    "db:seed": "node --env-file=.env scripts/seed-db.js",
+    "db:reset": "node --env-file=.env scripts/reset-db.js"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -15,6 +20,7 @@
   "dependencies": {
     "fastify": "^5.4.0",
     "graphql": "^16.11.0",
-    "mercurius": "^16.2.0"
+    "mercurius": "^16.2.0",
+    "pg": "^8.12.0"
   }
 }
