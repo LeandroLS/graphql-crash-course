@@ -1,12 +1,23 @@
-import pg from 'pg'
+import { MongoClient } from 'mongodb'
 
-const { Pool } = pg
-
-const pool = new Pool({
-  connectionString: process.env.DB_URL,
-  max: 20,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 2000,
+const client = new MongoClient(process.env.DB_URL || 'mongodb://localhost:27017/graphql_course', {
+  maxPoolSize: 20,
+  maxIdleTimeMS: 30000,
+  serverSelectionTimeoutMS: 2000,
 })
 
-export default pool
+let db
+
+export const connectDB = async () => {
+  if (!db) {
+    await client.connect()
+    db = client.db('graphql_course')
+  }
+  return db
+}
+
+export const closeDB = async () => {
+  await client.close()
+}
+
+export default { connectDB, closeDB }

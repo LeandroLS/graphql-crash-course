@@ -1,21 +1,23 @@
-import pool from '../db/connection.js'
+import { connectDB, closeDB } from '../db/connection.js'
 
 async function resetDatabase() {
   try {
     console.log('Resetting database...')
     
-    // Drop tables in correct order (due to foreign keys)
-    await pool.query('DROP TABLE IF EXISTS reviews CASCADE')
-    await pool.query('DROP TABLE IF EXISTS games CASCADE')
-    await pool.query('DROP TABLE IF EXISTS authors CASCADE')
+    const db = await connectDB()
+    
+    // Drop all collections
+    await db.collection('reviews').drop().catch(() => {})
+    await db.collection('games').drop().catch(() => {})
+    await db.collection('authors').drop().catch(() => {})
     
     console.log('✓ Database reset completed!')
-    console.log('Run "npm run db:setup" to recreate tables and seed data')
+    console.log('Run "npm run db:setup" to recreate collections and seed data')
   } catch (error) {
     console.error('Error resetting database:', error)
     process.exit(1)
   } finally {
-    await pool.end()
+    await closeDB()
   }
 }
 

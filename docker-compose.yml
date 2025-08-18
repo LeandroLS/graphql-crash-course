@@ -1,16 +1,14 @@
 services:
-  postgres:
-    image: postgres:16
-    container_name: postgres_db
+  mongodb:
+    image: mongo:7
+    container_name: mongodb_db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: graphql_course
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres123
+      MONGO_INITDB_DATABASE: graphql_course
     ports:
-      - '5432:5432'
+      - '27017:27017'
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - mongodb-data:/data/db
   grafana:
     image: grafana/grafana
     container_name: grafana
@@ -20,7 +18,7 @@ services:
     volumes:
       - grafana-storage:/var/lib/grafana
     depends_on:
-      - postgres
+      - mongodb
   loki:
     image: grafana/loki:latest
     container_name: loki
@@ -32,5 +30,5 @@ services:
       - grafana
 
 volumes:
-  postgres-data: {}
+  mongodb-data: {}
   grafana-storage: {}
